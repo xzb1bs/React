@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+:root {
+  font-family: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+  color: #d7e5e8;
+  background: #080b12;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --cyan: #53f5e8;
+  --green: #b6ff78;
+  --magenta: #ef78ff;
+  --ink: #080b12;
+  --panel: #0c111a;
+  --muted: #71818c;
+}
+
+* { box-sizing: border-box; }
+html, body, #root { width: 100%; min-width: 320px; min-height: 100%; margin: 0; }
+body { min-height: 100vh; overflow: hidden; }
+button, input, textarea, select { font: inherit; }
+button { color: inherit; }
+button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: 1px solid var(--cyan);
+  outline-offset: 3px;
+}
+::selection { color: #05090c; background: var(--cyan); }
