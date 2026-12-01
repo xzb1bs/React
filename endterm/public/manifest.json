@@ -1,0 +1,10 @@
+{
+  "name": "Anime & Manga Library",
+  "short_name": "AniManga",
+  "description": "Browse and track your anime and manga library.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#357c78",
+  "background_color": "#f6f0e8"
+}

@@ -1,0 +1,86 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isOwner(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
+    function hasValidProfile() {
+      let profile = request.resource.data;
+      return profile.keys().hasAll(['firstName', 'lastName', 'gender', 'age'])
+        && profile.keys().hasOnly(['firstName', 'lastName', 'gender', 'age'])
+        && profile.firstName is string
+        && profile.firstName.size() > 0
+        && profile.firstName.size() <= 60
+        && profile.lastName is string
+        && profile.lastName.size() > 0
+        && profile.lastName.size() <= 60
+        && profile.gender in ['female', 'male', 'other', 'prefer-not-to-say']
+        && profile.age is int
+        && profile.age >= 1
+        && profile.age <= 120;
+    }
+
+    match /users/{userId} {
+      allow read: if isOwner(userId);
+      allow create, update: if isOwner(userId) && hasValidProfile();
+      allow delete: if false;
+
+      match /plans/{planId} {
+        function validPlan() {
+          let plan = request.resource.data;
+          return plan.keys().hasAll([
+              'titleId', 'titleName', 'type', 'targetCount', 'currentCount',
+              'unitsPerSession', 'daysPerWeek', 'createdAt', 'updatedAt'
+            ])
+            && plan.keys().hasOnly([
+              'titleId', 'titleName', 'type', 'targetCount', 'currentCount',
+              'unitsPerSession', 'daysPerWeek', 'createdAt', 'updatedAt', 'completedAt'
+            ])
+            && plan.titleId is string
+            && plan.titleName is string
+            && plan.titleName.size() > 0
+            && plan.titleName.size() <= 160
+            && plan.type in ['Anime', 'Manga']
+            && plan.targetCount is int
+            && plan.targetCount >= 1
+            && plan.targetCount <= 3000
+            && plan.currentCount is int
+            && plan.currentCount >= 0
+            && plan.currentCount <= plan.targetCount
+            && plan.unitsPerSession is int
+            && plan.unitsPerSession >= 1
+            && plan.unitsPerSession <= 100
+            && plan.daysPerWeek is int
+            && plan.daysPerWeek >= 1
+            && plan.daysPerWeek <= 7
+            && plan.createdAt is int
+            && plan.updatedAt is int
+            && (!('completedAt' in plan) || plan.completedAt is int);
+        }
+
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId) && validPlan();
+        allow update: if isOwner(userId)
+          && validPlan()
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            'currentCount', 'unitsPerSession', 'daysPerWeek', 'updatedAt', 'completedAt'
+          ]);
+        allow delete: if isOwner(userId);
+
+        match /sessions/{sessionId} {
+          allow read: if isOwner(userId);
+          allow create: if isOwner(userId)
+            && request.resource.data.keys().hasOnly(['units', 'createdAt'])
+            && request.resource.data.units is int
+            && request.resource.data.units >= 1
+            && request.resource.data.units <= 100
+            && request.resource.data.createdAt is int;
+          allow update: if false;
+          allow delete: if isOwner(userId);
+        }
+      }
+    }
+  }
+}
