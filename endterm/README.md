@@ -38,11 +38,10 @@ Signed-in users can save their profile details to `users/{uid}`. Guest profile d
 - **Title pages** with live Kitsu poster/cover artwork, synopsis, metadata, a YouTube trailer search link for anime, and a MyAnimeList manga search link for manga.
 - **Personal viewing/reading journeys**: create, adjust pace, log progress, and remove. Forecast dates change when pace or progress changes.
 - **Four dashboard statistics** and breakdowns by status and leading genre.
+- **Google and Email/Password authentication**, plus local guest mode and an editable user profile.
 - **English, Russian, and Kazakh UI**, English by default; persisted dark and light themes.
 - **Responsive layout** with the earlier assignments' manga wallpaper, anime-collage home art, and the supplied cloud artwork. Locally styled poster artwork is shown if the Kitsu service or image is unavailable.
 - **Offline-ready PWA** with an offline fallback. Local catalog and guest journeys remain available on the device.
-- **Authentication** via Firebase Email/Password when configured, plus a clearly labeled local guest mode.
-- **Google sign-in and editable profiles**: authenticated profiles are owner-protected in Firestore; guest profiles stay local to the browser.
 
 The starter catalog is an asynchronous local fake API, so search and filtering continue to work offline. Poster and cover image URLs are looked up on demand through the public Kitsu API; as with other external images, artwork availability depends on the network and Kitsu. Trailer and manga buttons open external search pages; the project does not host or redistribute media.
 
@@ -55,7 +54,7 @@ npm run build
 
 ## Deploy yourself
 
-No deployment has been made. To deploy on Vercel, import this folder as a project, use the Vite preset, and add the Firebase `VITE_FIREBASE_*` values as environment variables if cloud accounts are needed. The included `vercel.json` enables client-side route fallback. The owner of the Firebase project must also allow the deployed domain in Authentication settings and publish the Firestore rules.
+To deploy to Firebase Hosting, build from this folder with `npm run build`, then run `firebase deploy --only hosting`. The included `firebase.json` publishes Vite's `dist` directory and routes client-side pages to `index.html`. For GitHub Actions builds, provide the Firebase `VITE_FIREBASE_*` values to the workflow because `.env.local` is not committed. The Firebase project must allow the deployed domain in Authentication settings and have the included Firestore rules published. Vercel is also supported using the included `vercel.json` and the same environment variables.
 
 ## Project idea and original brief
 

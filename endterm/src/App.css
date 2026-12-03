@@ -307,6 +307,7 @@
 
 @media (max-width: 760px) {
   .app { width: min(100% - 32px, 640px); }
+  .app-header { position: relative; z-index: 10; }
   .header-inner { min-height: 64px; padding: 0 13px; }
   .nav-toggle { display: grid; width: 42px; height: 42px; place-items: center; border: 1px solid var(--line); border-radius: 3px; background: color-mix(in srgb, var(--paper) 82%, transparent); color: var(--ink); }
   .nav-toggle-icon, .nav-toggle-icon::before, .nav-toggle-icon::after { display: block; width: 20px; height: 2px; border-radius: 2px; background: currentColor; }
@@ -314,7 +315,7 @@
   .nav-toggle-icon::before, .nav-toggle-icon::after { position: absolute; left: 0; content: ''; }
   .nav-toggle-icon::before { top: -6px; }
   .nav-toggle-icon::after { top: 6px; }
-  .nav { position: absolute; z-index: 3; top: 100%; right: 0; left: 0; display: none; align-items: stretch; flex-direction: column; gap: 2px; padding: 10px 13px 15px; border-top: 1px solid var(--line); background: var(--panel); box-shadow: var(--shadow); }
+  .nav { position: absolute; z-index: 3; top: 100%; right: 0; left: 0; display: none; max-height: calc(100vh - 100px); max-height: calc(100dvh - 100px); overflow-y: auto; align-items: stretch; flex-direction: column; gap: 2px; padding: 10px 13px 15px; border-top: 1px solid var(--line); background: var(--panel); box-shadow: var(--shadow); -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
   .nav.is-open { display: flex; }
   .nav-link { min-height: 44px; justify-content: flex-start; }
   .nav-link.active::after { display: none; }
