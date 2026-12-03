@@ -22,12 +22,14 @@ The project is usable immediately without backend credentials. Choose **Continue
 To enable account creation and private cross-device synchronization:
 
 1. Create a Firebase project and register a Web app.
-2. Enable Email/Password in Firebase Authentication.
+2. Enable Email/Password and Google in Firebase Authentication.
 3. Create a Cloud Firestore database.
 4. Copy `.env.example` to `.env.local` and fill in the Firebase Web app values.
 5. Apply the included `firestore.rules` in Firebase Console.
 
 Authenticated journeys live under `users/{uid}/plans/{planId}`. Session records are stored in that plan's `sessions` subcollection. The Firestore rules restrict reads and writes to the authenticated owner. Guest data is separate and never uploaded.
+
+Signed-in users can save their profile details to `users/{uid}`. Guest profile details remain in that browser's local storage. Google sign-in uses Firebase Authentication's Google provider; enable the provider and add the deployed domain to Firebase Authentication's authorized domains.
 
 ## Features
 
@@ -40,6 +42,7 @@ Authenticated journeys live under `users/{uid}/plans/{planId}`. Session records 
 - **Responsive layout** with the earlier assignments' manga wallpaper, anime-collage home art, and the supplied cloud artwork. Locally styled poster artwork is shown if the Kitsu service or image is unavailable.
 - **Offline-ready PWA** with an offline fallback. Local catalog and guest journeys remain available on the device.
 - **Authentication** via Firebase Email/Password when configured, plus a clearly labeled local guest mode.
+- **Google sign-in and editable profiles**: authenticated profiles are owner-protected in Firestore; guest profiles stay local to the browser.
 
 The starter catalog is an asynchronous local fake API, so search and filtering continue to work offline. Poster and cover image URLs are looked up on demand through the public Kitsu API; as with other external images, artwork availability depends on the network and Kitsu. Trailer and manga buttons open external search pages; the project does not host or redistribute media.
 

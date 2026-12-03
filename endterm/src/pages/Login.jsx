@@ -5,7 +5,7 @@ import { usePreferences } from '../preferences/usePreferences.js';
 
 function Login() {
   const { t } = usePreferences();
-  const { login, continueAsGuest, loading, user } = useAuth();
+  const { login, googleLogin, continueAsGuest, loading, user } = useAuth();
   const location = useLocation();
   const navigate = useNavigate();
   const [email, setEmail] = useState('');
@@ -21,6 +21,12 @@ function Login() {
     event.preventDefault();
     setPending(true);
     await login(email.trim(), password);
+    setPending(false);
+  }
+
+  async function handleGoogleLogin() {
+    setPending(true);
+    await googleLogin();
     setPending(false);
   }
 
@@ -41,7 +47,17 @@ function Login() {
           <label>{t('password')}<input type="password" name="password" autoComplete="current-password" value={password} onChange={(event) => setPassword(event.target.value)} required /></label>
           <button type="submit" className="btn primary full-width" disabled={pending || loading}>{pending ? t('loading') : t('signInAction')} <span aria-hidden="true">→</span></button>
         </form>
-        <div className="auth-divider"><span>OR</span></div>
+        <div className="auth-divider"><span>{t('or')}</span></div>
+        <button
+          type="button"
+          className="btn secondary full-width auth-google"
+          onClick={handleGoogleLogin}
+          disabled={pending || loading}
+        >
+          <span className="google-mark" aria-hidden="true">G</span>
+          {t('continueGoogle')}
+        </button>
+        <div className="auth-divider"><span>{t('orContinueAsGuest')}</span></div>
         <button type="button" className="btn secondary full-width" onClick={handleGuest} disabled={pending || loading}>{t('continueGuest')}</button>
         <p className="auth-note">{t('guestNote')}</p>
         <p className="auth-switch">{t('noAccount')} <Link to="/signup">{t('createAccount')}</Link></p>

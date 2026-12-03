@@ -5,7 +5,7 @@ import { usePreferences } from '../preferences/usePreferences.js';
 
 function Signup() {
   const { t } = usePreferences();
-  const { signUp, loading, user } = useAuth();
+  const { signUp, googleLogin, loading, user } = useAuth();
   const location = useLocation();
   const navigate = useNavigate();
   const [email, setEmail] = useState('');
@@ -35,6 +35,12 @@ function Signup() {
     setPending(false);
   }
 
+  async function handleGoogleLogin() {
+    setPending(true);
+    await googleLogin();
+    setPending(false);
+  }
+
   return (
     <section className="page auth-page">
       <div className="auth-art signup-art"><span>FIELD NOTES / 03</span><strong>Make room<br />for wonder.</strong><i>☾</i></div>
@@ -49,6 +55,16 @@ function Signup() {
           {formError && <p className="action-error" role="alert">{formError}</p>}
           <button type="submit" className="btn primary full-width" disabled={pending || loading}>{pending ? t('loading') : t('signUpAction')} <span aria-hidden="true">→</span></button>
         </form>
+        <div className="auth-divider"><span>{t('or')}</span></div>
+        <button
+          type="button"
+          className="btn secondary full-width auth-google"
+          onClick={handleGoogleLogin}
+          disabled={pending || loading}
+        >
+          <span className="google-mark" aria-hidden="true">G</span>
+          {t('continueGoogle')}
+        </button>
         <p className="auth-switch">{t('hasAccount')} <Link to="/login">{t('signInAction')}</Link></p>
       </div>
     </section>

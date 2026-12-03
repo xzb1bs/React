@@ -12,7 +12,10 @@ function NavBar() {
     { to: '/', label: t('home'), end: true },
     { to: '/titles', label: t('catalog') },
     { to: '/dashboard', label: t('dashboard') },
-    ...(user ? [{ to: '/plans', label: t('plans') }] : []),
+    ...(user ? [
+      { to: '/plans', label: t('plans') },
+      { to: '/profile', label: t('profile') },
+    ] : []),
     { to: '/about', label: t('about') },
   ];
 
